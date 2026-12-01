@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-who="keisha">
+<head>
+<meta charset="utf-8">
+<!-- Only Anthropic, Google, OpenAI (ChatGPT), the weather and place services, and the owner's own Tailscale network (Hermes) can be contacted. Pictures and sound come only from this page or from files made here (data: and blob: addresses). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: blob:; connect-src https://api.anthropic.com https://generativelanguage.googleapis.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.bigdatacloud.net https://gmail.googleapis.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/ https://*.taila998e7.ts.net https://api.openai.com; frame-src https://accounts.google.com/gsi/; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Keisha Jarvis">
+<meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
+<title>Keisha Jarvis</title>
+<link rel="stylesheet" href="app.css?v=56">
+<script src="boot.js?v=56"></script>
+<script type="module" src="app.js?v=56"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div>
+      <h1>Keisha's Jarvis</h1>
+      <span class="status" id="status">Ready</span>
+    </div>
+    <div class="header-actions">
+      <button class="toggle" id="voiceToggle" type="button" aria-pressed="true">Voice on</button>
+      <button class="toggle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settings">Settings</button>
+    </div>
+  </header>
+  <p class="problem" id="problem" role="alert" hidden></p>
+
+  <section class="settings" id="settings" hidden>
+    <h2>Settings</h2>
+    <p>An Anthropic API key lets Jarvis answer any question. It's saved only in this browser on this device. Get one at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
+    <p id="keyStatus"></p>
+    <div class="row">
+      <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-..." aria-label="Anthropic API key">
+      <button class="send" id="saveKey" type="button">Save key</button>
+      <button class="toggle" id="clearKey" type="button">Remove key</button>
+    </div>
+    <label class="field" for="voiceEngine">Voice engine</label>
+    <div class="row">
+      <select id="voiceEngine"><option value="gemini">Gemini voice (natural, free)</option><option value="apple">iPad voice</option></select>
+    </div>
+    <div class="row" id="geminiVoiceRow">
+      <select id="geminiVoice" aria-label="Gemini voice"></select>
+    </div>
+    <p id="voiceEngineNote"></p>
+    <label class="check" id="voiceBackupRow"><input id="voiceBackup" type="checkbox"> When Gemini's voice is busy, use the iPad voice instead of just showing the answer</label>
+    <label class="field" for="voicePick">iPad voice (backup)</label>
+    <div class="row">
+      <select id="voicePick"><option value="">Automatic</option></select>
+      <button class="toggle" id="testVoice" type="button">Test voice</button>
+    </div>
+    <label class="check"><input id="handsFree" type="checkbox"> Keep listening after each answer</label>
+    <label class="field" for="pauseLength">How long to wait after you stop talking</label>
+    <div class="row">
+      <select id="pauseLength"><option value="short">Short (2 seconds)</option><option value="normal">Normal (3 and a half seconds)</option><option value="long">Long (5 seconds)</option></select>
+    </div>
+    <div class="row">
+      <button class="toggle" id="newChat" type="button">New conversation</button>
+    </div>
+    <hr>
+    <h2>Memory</h2>
+    <p id="memoryStatus"></p>
+    <ul class="memory" id="memoryList"></ul>
+    <div class="row">
+      <button class="toggle" id="forgetAll" type="button">Forget everything</button>
+    </div>
+    <hr>
+    <h2>Gemini: web search, videos, documents, pictures</h2>
+    <p>A Google Gemini API key lets Jarvis search the live web for current rates, news and prices, watch YouTube videos you link, read documents, PDFs, pictures and audio you attach, and read long email threads. It's saved only in this browser on this device. Get one at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a>.</p>
+    <p id="geminiStatus"></p>
+    <div class="row">
+      <input id="geminiKey" type="password" autocomplete="off" placeholder="Gemini API key" aria-label="Gemini API key">
+      <button class="send" id="saveGemini" type="button">Save key</button>
+      <button class="toggle" id="clearGemini" type="button">Remove key</button>
+    </div>
+    <label class="check"><input id="geminiHearing" type="checkbox"> Use Gemini to hear me when I tap the circle. Much more reliable on iPad than Safari's own listening. Your voice recordings are sent to Google to be written down.</label>
+    <hr>
+    <h2>ChatGPT</h2>
+    <p>An OpenAI key lets Jarvis get ChatGPT's second opinion (he usually does for decisions about real money; say "check it with ChatGPT" to be sure), check work and code, write, do math, and make pictures and voice recordings. It's saved only in this browser. Every use costs OpenAI credit, so keep auto-recharge off. Paste the key one time.</p>
+    <p id="openaiStatus"></p>
+    <div class="row">
+      <input id="openaiKey" type="password" autocomplete="off" placeholder="OpenAI key (sk-...)" aria-label="OpenAI API key">
+      <button class="send" id="saveOpenai" type="button">Save key</button>
+      <button class="toggle" id="clearOpenai" type="button">Remove key</button>
+    </div>
+    <hr>
+    <h2>Location</h2>
+    <label class="check"><input id="useLocation" type="checkbox"> Use my location. Jarvis checks where you are only when a question needs it (weather here, what's nearby, how far), and sends it to Claude with that question. Every few hours, when you talk to him, he also gives you a quick weather heads-up.</label>
+    <p id="locationStatus"></p>
+    <hr>
+    <h2>Hermes (your computer)</h2>
+    <p>Just talk to Jarvis: when a job needs your computer, he sends it to Hermes there and tells you the result. (You can still say "ask Hermes to...".) If email, calendar or web text is part of the conversation, he asks before sending a job. This device needs Tailscale on, and the computer must be awake with Hermes open. With the ask-first gate installed on that computer, one Yes lets Hermes use its web browser for a whole job, and it asks again before steps that look like sending, paying, deleting, posting or signing in, and before other changes. It is a safety net, not a guarantee: a click can be missed. Hermes can run commands on that computer, so treat its key like a password.</p>
+    <p id="hermesStatus"></p>
+    <div class="row">
+      <input id="hermesUrl" type="text" autocomplete="off" autocapitalize="off" placeholder="https://your-computer.your-network.ts.net" aria-label="Hermes address">
+    </div>
+    <div class="row">
+      <input id="hermesKey" type="password" autocomplete="off" placeholder="Hermes key" aria-label="Hermes key">
+      <button class="send" id="saveHermes" type="button">Save Hermes</button>
+      <button class="toggle" id="clearHermes" type="button">Remove Hermes</button>
+    </div>
+    <hr>
+    <h2>Gmail and Calendar</h2>
+    <p id="googleStatus">Not connected. Paste your Google OAuth client ID, then tap Connect Google. <a href="https://github.com/importauto321-lab/Jarvis#gmail-and-calendar-setup" target="_blank" rel="noopener">Setup steps</a></p>
+    <div class="row">
+      <input id="googleClientId" type="text" autocomplete="off" placeholder="1234-abc.apps.googleusercontent.com" aria-label="Google OAuth client ID">
+      <button class="toggle" id="saveClientId" type="button">Save ID</button>
+    </div>
+    <div class="row">
+      <button class="send" id="connectGoogle" type="button">Connect Google</button>
+      <button class="toggle" id="disconnectGoogle" type="button">Disconnect Google</button>
+    </div>
+    <label class="check"><input id="allowActions" type="checkbox"> Let Jarvis send email and add calendar events. It always asks you first. When this is off, Jarvis can only read.</label>
+    <p>Jarvis stays signed in to Google on this device until you tap Disconnect Google. Google makes each sign-in run out after about an hour; Jarvis then renews it by itself the next time you tap the circle or send something.</p>
+    <hr>
+    <div class="row">
+      <button class="toggle" id="clearAll" type="button">Clear all keys</button>
+    </div>
+    <p>Removes your Anthropic key, ChatGPT key, Gemini key, Hermes address and key, Google client ID and Google sign-in from this device, and ends the conversation.</p>
+    <p>Page version 56 · <a href="privacy.html">Privacy policy</a></p>
+  </section>
+
+  <div class="orb-wrap">
+    <button class="orb" id="orb" type="button" aria-label="Tap to talk"></button>
+    <p class="orb-hint" id="hint">Tap the circle once and start talking. I'll keep listening after each answer.</p>
+  </div>
+
+  <div class="log" id="log" aria-live="polite">
+    <div class="msg bot">Hello Keisha, I'm Jarvis. Tap the circle and talk to me, or try one of these.</div>
+    <div class="chips" id="chips">
+      <button class="chip" type="button">What time is it?</button>
+      <button class="chip" type="button">What is 12 times 12?</button>
+      <button class="chip" type="button">Set a timer for 1 minute</button>
+      <button class="chip" type="button">Tell me a joke</button>
+      <button class="chip" type="button">Text Mom saying I'm on my way</button>
+      <button class="chip" type="button">Call 555 123 4567</button>
+      <button class="chip" type="button">Why is the sky blue?</button>
+      <button class="chip" type="button">Summarize a YouTube video</button>
+    </div>
+  </div>
+
+  <p class="attached" id="attached" hidden>Attached: <span id="attachedName"></span> <button class="toggle" id="removeAttached" type="button">Remove</button></p>
+  <input id="file" type="file" accept="image/*,application/pdf,text/plain,audio/*,.csv,.md,.m4a,.mp3,.wav" hidden>
+
+  <form class="composer" id="composer">
+    <button class="toggle" id="attach" type="button" aria-label="Attach a picture, document or recording">Attach</button>
+    <input id="input" type="text" autocomplete="off" enterkeyhint="send" placeholder="Or type a command" aria-label="Command">
+    <button class="send" id="send" type="submit">Send</button>
+  </form>
+</div>
+
+</body>
+</html>

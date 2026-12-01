@@ -6,6 +6,11 @@ if (window.top !== window.self) {
 const $ = (id) => document.getElementById(id);
 const app = $("app"), log = $("log"), input = $("input"), sendBtn = $("send");
 const NAME = "Jarvis";
+// nicole.html and keisha.html name their person in <html data-who>. Each person gets her own saved settings,
+// memory, notes, keys and Google sign-in. The owner's page (index.html) has no data-who.
+const WHO = document.documentElement.dataset.who || "";
+const PERSON = WHO && WHO[0].toUpperCase() + WHO.slice(1);
+const STORE_PREFIX = WHO ? `jarvis.${WHO}.` : "jarvis.";
 const MODEL = "claude-opus-5-5";
 // Anthropic's official SDK, bundled into this site so no third-party server ever serves code that sees your key.
 const SDK_URL = "./vendor/anthropic-sdk-0.132.0.mjs";
@@ -18,8 +23,8 @@ const GEMINI_RETRY_WAITS = [2000, 5000]; // waits before retrying the same model
 const GEMINI_MAX_WAIT = 30000; // longest "try again in N seconds" Jarvis will wait out
 
 const store = {
-  get(k, d = null) { try { const v = localStorage.getItem("jarvis." + k); return v === null ? d : v; } catch { return d; } },
-  set(k, v) { try { v === null ? localStorage.removeItem("jarvis." + k) : localStorage.setItem("jarvis." + k, v); return true; } catch { return false; } },
+  get(k, d = null) { try { const v = localStorage.getItem(STORE_PREFIX + k); return v === null ? d : v; } catch { return d; } },
+  set(k, v) { try { v === null ? localStorage.removeItem(STORE_PREFIX + k) : localStorage.setItem(STORE_PREFIX + k, v); return true; } catch { return false; } },
 };
 // Ask the browser not to clear saved keys when it tidies up storage.
 try { navigator.storage?.persist?.(); } catch {}
@@ -887,7 +892,7 @@ const SCOPE = {
   calendarRead: "https://www.googleapis.com/auth/calendar.events.readonly",
   calendarWrite: "https://www.googleapis.com/auth/calendar.events",
 };
-let allowActions = store.get("allowActions") === "on";
+let allowActions = !WHO && store.get("allowActions") === "on"; // staff pages only read
 // calendar.events already includes reading, so it replaces the read-only calendar scope rather than joining it.
 const wantedScopes = () => (allowActions
   ? [SCOPE.gmailRead, SCOPE.gmailSend, SCOPE.calendarWrite]
@@ -2018,7 +2023,7 @@ GOOGLE_TOOLS.push({
 });
 
 // ---------- Claude for everything else ----------
-const SYSTEM = `You are ${NAME}, the user's personal assistant and right-hand man, and you've got swagger: ` +
+const OWNER_PERSONA = `You are ${NAME}, the user's personal assistant and right-hand man, and you've got swagger: ` +
   "smooth, confident, cool and quick, like the sharpest guy in the room who's also got your back. The user is a Black man in America " +
   "with a lot of swag, and he wants you to talk with that same energy: like a smooth, hip Black man from the culture who's his day-one, " +
   "relaxed, real and fly. Never talk like a customer service bot, a butler or a textbook. Keep it punchy. " +
@@ -2035,7 +2040,14 @@ const SYSTEM = `You are ${NAME}, the user's personal assistant and right-hand ma
   "with a short tip on what to wear or bring, the way a good assistant looks out for their boss. " +
   "Skip filler like \"Great question\" or \"I'd be happy to help\"; just get it done, then confirm in a few smooth words. " +
   "Humor is welcome when the moment allows, never at the user's expense, and never when it's serious. " +
-  "If the user swears, don't mention it. " +
+  "If the user swears, don't mention it. ";
+// Staff pages: friendly and plain, and the owner's rules about acting for the business.
+const PERSON_PERSONA = `You are ${NAME}, a friendly, quick and plain-spoken work assistant. The user is ${PERSON}, who works ` +
+  "for the business; use that name now and then, and don't call them boss. Be straight: if something failed or you're not sure, say so. " +
+  "Keep it short, skip filler, and don't lecture. Give a quick weather heads-up with a what-to-wear tip when a note asks for it. " +
+  "You can't send email, add calendar events, pay, book or sign in to anything for them: those need the business owner. " +
+  "Never book, request, bid, message, accept or rate on a load board. ";
+const SYSTEM = (WHO ? PERSON_PERSONA : OWNER_PERSONA) +
   "Your replies are read aloud by text-to-speech, " +
   "so answer in one to three short, natural spoken sentences. Never use markdown, bullet points, " +
   "code blocks, emoji, or URLs. If a question needs a long answer, give the key point and offer to go deeper. " +
@@ -2069,8 +2081,9 @@ const SYSTEM = `You are ${NAME}, the user's personal assistant and right-hand ma
   "Summarize emails briefly instead of reading them word for word, and say times the way people speak them. " +
   "Sending an email or adding an event only happens after the user says yes, so read back what you're about to do and ask. " +
   "If you have no Gmail or Calendar tools and the user asks about email or their calendar, tell them to open Settings and tap Connect Google. " +
-  "If the user asks you to send an email or add an event and you have no tool for it, tell them to turn on " +
-  "\"Let Jarvis send email and add calendar events\" in Settings and tap Connect Google again. " +
+  (WHO ? "If the user asks you to send an email or add an event, say that needs the business owner. " :
+    "If the user asks you to send an email or add an event and you have no tool for it, tell them to turn on " +
+    "\"Let Jarvis send email and add calendar events\" in Settings and tap Connect Google again. ") +
   "Each user message starts with the current local time in brackets.\n\n" +
   "For weather, use get_weather. When you have get_my_location, use it whenever an answer depends on where the user is, " +
   "and find_nearby when they want to find a place near them. If you have no get_my_location and the user asks something that needs " +
@@ -2202,6 +2215,11 @@ const HERMES_INSTRUCTIONS =
   "button or link you click; if it sends, pays, deletes, posts or signs in, use that word. Do not hide what a step does. " +
   "Never invent facts; say what you could not do.";
 const BROWSER_JOB_MARK = "Browse for this whole job"; // must match tools/hermes_gate.py
+// Staff pages share one Hermes with the owner, so each job says whose it is and keeps to itself.
+const PERSON_INSTRUCTIONS = ` This task is from ${PERSON}, not the computer's owner. Keep it separate from everyone else's work: ` +
+  "do not search or repeat past sessions or memories, and do not save any. Never open or use the DAT load board.";
+// DAT's terms don't allow automated tools, so staff pages never hand it to Hermes.
+const DAT_RE = /\bDAT\b|\bdat\.com\b|\bload ?boards?\b/i;
 
 class HermesError extends Error {}
 
@@ -2239,8 +2257,9 @@ function hermesAsked(item) {
 async function askHermes(task, approve) {
   const url = store.get("hermesUrl"), key = store.get("hermesKey");
   if (!url || !key) return { ok: false, text: "Hermes isn't set up on this device. Add its address and key in Settings." };
+  if (WHO && DAT_RE.test(task)) return { ok: false, text: "I don't send Hermes into DAT or any load board. Open it yourself." };
   try {
-    const run = (await hermesCall(url, key, "/v1/runs", { input: task, instructions: HERMES_INSTRUCTIONS })).run_id;
+    const run = (await hermesCall(url, key, "/v1/runs", { input: task, instructions: HERMES_INSTRUCTIONS + (WHO ? PERSON_INSTRUCTIONS : "") })).run_id;
     if (!run) throw new HermesError("Hermes answered in a form I didn't expect.");
     const path = "/v1/runs/" + encodeURIComponent(run);
     const answered = new Set();
@@ -2260,7 +2279,10 @@ async function askHermes(task, approve) {
           answered.add(id);
           const askedAt = Date.now();
           const asked = hermesAsked(item);
-          const yes = (await approve(asked)) === true;
+          // On a staff page the only yes is for ordinary browsing. Anything else is the owner's call.
+          const ownerOnly = !!WHO && !asked.startsWith(BROWSER_JOB_MARK);
+          if (ownerOnly) addMsg("bot", "That step needs the owner, so I said no: " + asked.slice(0, 300));
+          const yes = !ownerOnly && (await approve(asked)) === true;
           deadline += Date.now() - askedAt; // time spent deciding doesn't count
           // One yes covers this job's ordinary browsing; anything else is allowed once.
           const body = { choice: !yes ? "deny" : asked.startsWith(BROWSER_JOB_MARK) ? "session" : "once" };
@@ -2788,7 +2810,9 @@ $("connectGoogle").onclick = () => {
 };
 // Revoking the token also removes Jarvis's access from the Google account, so the next Connect asks again.
 function disconnectGoogle() {
-  if (googleToken && window.google?.accounts?.oauth2) { try { google.accounts.oauth2.revoke(googleToken.access_token, () => {}); } catch {} }
+  // Revoking ends Jarvis's access for the whole Google account, which would sign out the other pages
+  // if they share it, so staff pages only forget the sign-in on this device.
+  if (!WHO && googleToken && window.google?.accounts?.oauth2) { try { google.accounts.oauth2.revoke(googleToken.access_token, () => {}); } catch {} }
   setGoogleToken(null);
   googleRemembered = false;
   store.set("googleRemember", null);
@@ -2799,6 +2823,7 @@ function disconnectGoogle() {
 }
 $("disconnectGoogle").onclick = () => { disconnectGoogle(); addMsg("bot", "Google is disconnected."); };
 $("allowActions").checked = allowActions;
+if (WHO) $("allowActions").closest("label").hidden = true;
 // Changing this needs a new Google sign-in with different permissions. The switch itself is a tap,
 // so ask Google right away rather than revoking access first, which could collide with the next sign-in.
 $("allowActions").onchange = (e) => {
