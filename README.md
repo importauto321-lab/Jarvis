@@ -143,6 +143,25 @@ served from this repository (`docs/vendor/`) rather than a CDN.
   calendar events.
 - Never commit keys or credential files; `.gitignore` blocks the common ones.
 
+## Pages for other people
+
+`nicole.html` and `keisha.html` (made from `index.html` by `python3 tools/make_pages.py`; run it after
+every change to `index.html`) are the same Jarvis for one person each:
+
+- Settings, keys, memory, notes, conversation and Google sign-in are saved apart from every other page.
+- Google is read-only: no sending email or adding events. Disconnect forgets the sign-in on that device
+  without revoking Jarvis's access for the account.
+- Hermes: the only thing they can say yes to is ordinary browsing for a job. Sending, paying, deleting,
+  posting, signing in, commands and file changes are refused as the owner's call. Jobs that mention DAT
+  or load boards are refused.
+- These are page rules, not locks. Anyone holding the Hermes key has the same power as the owner.
+  Hermes also has one memory for everyone.
+- Don't share a personal Claude plan: Anthropic's [consumer terms](https://www.anthropic.com/legal/consumer-terms)
+  forbid making your account available to others. Use API keys (usage is billed), one per person so each
+  can be removed on its own.
+
+Addresses: `https://importauto321-lab.github.io/Jarvis/nicole.html` and `.../keisha.html`.
+
 ## Built-in skills
 
 | Say | Does |
