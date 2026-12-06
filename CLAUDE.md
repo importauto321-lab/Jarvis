@@ -56,10 +56,31 @@ The user said: spend no money right now; get everything ready, then connect it a
 (OpenAI credit, Twilio/Retell, paid plans). Free first. Everything stays draft-only. The Jarvis page's briefing uses a small
 amount of Anthropic API credit per use; the Python briefing (`python -m boss daily`) costs nothing.
 
+## The team and Erica Bridge (as of Dec 6)
+
+- **Two Ericas.** *Erica voice* is the Claude app on a phone or iPad (talks out loud). *Code Erica* is Claude Code: one on the home iMac
+  (has the saved TruckingOffice, Central Dispatch and Super Dispatch logins, does the real work) and the cloud sessions like this one
+  (cannot reach the iMac and cannot make or see Bridge addresses).
+- **Erica Bridge** is the private link between them: a custom connector with `send_to_code`, `check_code`, `reply_to_code`.
+  Each person adds it to their OWN Claude account with their OWN secret address (works like a password; never in chat, docs or the repo).
+- **People:** D (Derek, the owner; anything), Nicole (her yes counts for everyday items: calls and texts to the team, entering loads, everyday
+  load work; money, permanent deletes, load-board bookings and public posts still need D), Kaysha (D's daughter; spelled Kaysha, the voice may
+  say Keisha, the Jarvis pages say Keisha; Erica asks D for her yeses).
+- **Each person is separate:** own email, own Claude account, own session, own Bridge address. Never mix their sessions, logins or data.
+  Nicole's own email may be a TG3 Trucking address; keep Import Auto and TG3 information apart.
+- **Status:** D and Kaysha are hooked to the iMac. Nicole is the last one (steps in the Drive doc "Nicole Bridge setup ... (v2, own accounts)").
+  The Nicole Jarvis page is NOT the plan.
+- **Where notes live (titles only; open them with the Drive or Claude Docs connectors):** the Claude doc "Business Agent Status and Shared Notes";
+  Drive docs "Team To-Do and Notes (D, Kaysha, Nicole) v2", "Erica Bridge setup - walk me through it (v2)",
+  "DRAFT - What Erica can do for you (Kaysha and Nicole)", "Nicole Bridge setup ... (v2, own accounts)", "Agent Playbooks", sheet "Weekly Truck Tracker".
+  Docs titled "OLD - ignore" are out of date.
+- Hermes (on the iMac) refuses any job that mentions Super Dispatch, Central Dispatch or Trucking Office until the user lifts that.
+
 ## Catch up first
 
-Start every session, and any time the user says the notes or other sessions changed things, by running the `/catchup` command
-(`.claude/commands/catchup.md`). Other sessions change `main` and the shared doc, so this checkout is often behind.
+Do this automatically at the start of EVERY session, before the first answer, without being asked and without making the user re-explain.
+Run the `/catchup` command (`.claude/commands/catchup.md`). Other sessions change `main`, the shared doc and the Drive docs,
+so this checkout is often behind. The user should never have to go over the whole conversation again.
 
 ## How we work
 
