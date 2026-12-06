@@ -68,6 +68,9 @@ amount of Anthropic API credit per use; the Python briefing (`python -m boss dai
   say Keisha, the Jarvis pages say Keisha; Erica asks D for her yeses).
 - **Each person is separate:** own email, own Claude account, own session, own Bridge address. Never mix their sessions, logins or data.
   Nicole's own email may be a TG3 Trucking address; keep Import Auto and TG3 information apart.
+- **Plans:** Nicole and Kaysha are on the FREE Claude plan, which allows one custom connector free; Erica Bridge uses that one slot.
+  So their Ericas have no other connectors (no Gmail, Drive or Calendar) and free-plan usage limits. Revisit a paid plan only after the spending freeze and
+  after we see how it goes (D's call).
 - **Status:** D and Kaysha are hooked to the iMac. Nicole is the last one (steps in the Drive doc "Nicole Bridge setup ... (v2, own accounts)").
   The Nicole Jarvis page is NOT the plan.
 - **Where notes live (titles only; open them with the Drive or Claude Docs connectors):** the Claude doc "Business Agent Status and Shared Notes";
