@@ -56,6 +56,11 @@ The user said: spend no money right now; get everything ready, then connect it a
 (OpenAI credit, Twilio/Retell, paid plans). Free first. Everything stays draft-only. The Jarvis page's briefing uses a small
 amount of Anthropic API credit per use; the Python briefing (`python -m boss daily`) costs nothing.
 
+## Catch up first
+
+Start every session, and any time the user says the notes or other sessions changed things, by running the `/catchup` command
+(`.claude/commands/catchup.md`). Other sessions change `main` and the shared doc, so this checkout is often behind.
+
 ## How we work
 
 - One branch per change, from the latest `origin/main`; open a PR and merge it (the user has asked for changes to go live).
