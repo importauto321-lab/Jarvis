@@ -78,7 +78,7 @@ amount of Anthropic API credit per use; the Python briefing (`python -m boss dai
   Drive docs "Team To-Do and Notes (D, Kaysha, Nicole) v2", "Erica Bridge setup - walk me through it (v2)",
   "DRAFT - What Erica can do for you (Kaysha and Nicole)", "Nicole Bridge setup ... (v2, own accounts)", "Agent Playbooks", sheet "Weekly Truck Tracker".
   Docs titled "OLD - ignore" are out of date.
-- Hermes (on the iMac) refuses any job that mentions Super Dispatch, Central Dispatch or Trucking Office until the user lifts that.
+- Hermes (on the iMac): the ban on Super Dispatch, Central Dispatch and Trucking Office was lifted by D on Dec 7 (repo gate changed; the iMac copy must be updated by Code Erica, see `workers/hermes.md`). Sign-ins, sending, paying, deleting and posting still ask.
 
 ## Catch up first
 
