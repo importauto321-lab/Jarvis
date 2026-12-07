@@ -85,6 +85,13 @@ Do this automatically at the start of EVERY session, before the first answer, wi
 Run the `/catchup` command (`.claude/commands/catchup.md`). Other sessions change `main`, the shared doc and the Drive docs,
 so this checkout is often behind. The user should never have to go over the whole conversation again.
 
+## Erica Rules (shared with Voice Erica)
+
+Voice Erica (Claude app) cannot see this repo. The shared Claude doc "Business Agent Status and Shared Notes" has an **ERICA RULES** section at the top
+that both Ericas read first. At the start of every session, read it (`/catchup` does). When the user repeats or corrects something, add a one-line
+lesson to that section's "Lessons learned" the same day (general wording, no keys or customer names). Lessons from `/improve` that apply to both
+Ericas go there too. If the user says "run the check", do the `/improve` steps.
+
 ## Twice-a-week check
 
 Run `/improve` about twice a week (or when things keep repeating). It reads recent sessions and notes for repeated mistakes, skills worth
