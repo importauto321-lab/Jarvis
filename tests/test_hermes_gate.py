@@ -91,8 +91,13 @@ def test_hermes_folder_needs_a_yes():
     ("web_search", {"query": "Central Dispatch loads"}),
     ("browser_exec", {"code": "click('Trucking Office')"}),
 ])
-def test_business_sites_are_off_limits(tool, args):
-    assert hermes_gate.decide(tool, args)["action"] == "block"
+def test_business_sites_are_no_longer_off_limits(tool, args):
+    # Lifted Dec 7. They follow the normal rules: never refused outright, and signing in still asks.
+    assert hermes_gate.decide(tool, args).get("action") != "block"
+
+
+def test_signing_in_to_a_business_site_still_asks():
+    assert action("browser_exec", code="goto('https://app.superdispatch.com/login')") == "approve"
 
 
 @pytest.mark.parametrize("code", [

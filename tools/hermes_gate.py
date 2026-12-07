@@ -31,8 +31,8 @@ READ_ONLY_TOOLS = {
 # Commands that only show things. No shell tricks are allowed around them.
 READ_ONLY_COMMANDS = {"ls", "cat", "head", "tail", "wc", "grep", "pwd", "date", "whoami", "uname",
                       "sw_vers", "df", "du", "stat", "which"}
-# Business sites Hermes must not touch until the owner says so. Refused, not asked.
-OFF_LIMITS = re.compile(r"super[\s_.\-]*dispatch|central[\s_.\-]*dispatch|trucking[\s_.\-]*office", re.IGNORECASE)
+# Dec 7: the owner lifted the ban on Super Dispatch, Central Dispatch and Trucking Office. They now follow the
+# same rules as any site: one yes per browsing job; sending, paying, deleting, posting and signing in still ask.
 BROWSER_JOB_KEY = "ask-first:browser-job"
 BROWSER_JOB_MARK = "Browse for this whole job"  # Jarvis answers this one for the whole job
 # Words that mean a browser step may send, pay, delete, post or sign in: ask for that step by itself.
@@ -105,8 +105,6 @@ def decide(tool: str, args: dict) -> dict:
     everything = json.dumps(args, sort_keys=True, default=str)
     if SECRETS.search(everything) or any(SECRETS.search(str(v)) for v in args.values()):
         return {"action": "block", "message": "Secret files and passwords are off limits."}
-    if OFF_LIMITS.search(everything):
-        return {"action": "block", "message": "Super Dispatch, Central Dispatch and Trucking Office are off limits for now."}
     # Quotes can split a secret's name ('.en''v'): check the words the shell would actually see.
     if tool == "terminal":
         try:

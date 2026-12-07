@@ -315,5 +315,6 @@ On the owner's iMac, two login items (set up by hand, not by this project) in `~
 (`caffeinate`, so the Mac does not sleep) and `com.jarvis.startup` (reopens Tailscale and
 Hermes at login and every 10 minutes). To remove one: `launchctl bootout gui/$(id -u)/<name>`
 and delete its file. With FileVault on, someone must type the password after a restart.
-Hermes's browser needs one yes per job, and Super Dispatch, Central Dispatch and Trucking
-Office are refused by the gate: any request that merely mentions them, on purpose.
+Hermes's browser needs one yes per job. Super Dispatch, Central Dispatch and Trucking Office were
+refused by the gate until Dec 7, when the owner lifted that; they now follow the normal rules
+(signing in, sending, paying, deleting and posting still ask).
