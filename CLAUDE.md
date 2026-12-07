@@ -63,9 +63,10 @@ amount of Anthropic API credit per use; the Python briefing (`python -m boss dai
   (cannot reach the iMac and cannot make or see Bridge addresses).
 - **Erica Bridge** is the private link between them: a custom connector with `send_to_code`, `check_code`, `reply_to_code`.
   Each person adds it to their OWN Claude account with their OWN secret address (works like a password; never in chat, docs or the repo).
-- **People:** D (Derek, the owner; anything), Nicole (her yes counts for everyday items: calls and texts to the team, entering loads, everyday
-  load work; money, permanent deletes, load-board bookings and public posts still need D), Kaysha (D's daughter; spelled Kaysha, the voice may
-  say Keisha, the Jarvis pages say Keisha; Erica asks D for her yeses).
+- **People:** D (Derek, the owner; "the man behind the business"), Kaysha (D's daughter; runs the hotshot side; spelled Kaysha, the voice may say Keisha,
+  the Jarvis pages say Keisha), Nicole (runs TG3 Trucking). **Dec 7, D's decision:** Kaysha and Nicole each have FULL access to do everything in the
+  business she runs, no limits, no need to ask D first. Their yes is final (money, deletes, bookings, public posts included). Do not send them to D for
+  permission. Software limits in the code (draft-only, load boards off) are separate and stay until D says otherwise.
 - **Each person is separate:** own email, own Claude account, own session, own Bridge address. Never mix their sessions, logins or data.
   Nicole's own email may be a TG3 Trucking address; keep Import Auto and TG3 information apart.
 - **Plans:** Nicole and Kaysha are on the FREE Claude plan, which allows one custom connector free; Erica Bridge uses that one slot.
