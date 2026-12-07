@@ -85,6 +85,11 @@ Do this automatically at the start of EVERY session, before the first answer, wi
 Run the `/catchup` command (`.claude/commands/catchup.md`). Other sessions change `main`, the shared doc and the Drive docs,
 so this checkout is often behind. The user should never have to go over the whole conversation again.
 
+## Twice-a-week check
+
+Run `/improve` about twice a week (or when things keep repeating). It reads recent sessions and notes for repeated mistakes, skills worth
+making and tasks to automate, then asks the user which to do. Free; no plugin. Never change notes without the user's OK.
+
 ## How we work
 
 - One branch per change, from the latest `origin/main`; open a PR and merge it (the user has asked for changes to go live).
