@@ -82,7 +82,11 @@ amount of Anthropic API credit per use; the Python briefing (`python -m boss dai
 
 ## Catch up first
 
-Do this automatically at the start of EVERY session, before the first answer, without being asked and without making the user re-explain.
+**Exception, to keep the Bridge fast (Dec 14):** a job that arrives through Erica Bridge (from Voice Erica, D, Kaysha or Nicole) is a quick request.
+Do NOT run `/catchup` for it. Answer or do the job right away, reading only the one or two files it needs. Run `/catchup` for a Bridge job only
+if the job says "catch up" or the job is long project work. Every full catch-up reads many files and docs, and that is what made Bridge answers slow.
+For every other session (a person typing in a chat), do this automatically at the start, before the first answer, without being asked and without
+making the user re-explain.
 Run the `/catchup` command (`.claude/commands/catchup.md`). Other sessions change `main`, the shared doc and the Drive docs,
 so this checkout is often behind. The user should never have to go over the whole conversation again.
 
