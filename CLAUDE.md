@@ -74,6 +74,7 @@ amount of Anthropic API credit per use; the Python briefing (`python -m boss dai
   after we see how it goes (D's call).
 - **Status:** D and Kaysha are hooked to the iMac. Nicole is the last one (steps in the Drive doc "Nicole Bridge setup ... (v2, own accounts)").
   The Nicole Jarvis page is NOT the plan.
+- **What is on the iMac (agents, schedules, what can send or call):** `workers/imac.md`. Never delete files or folders on the iMac by the name "Jarvis"; `Jarvis-proof/` and the `com.jarvis.*` items keep it running.
 - **Where notes live (titles only; open them with the Drive or Claude Docs connectors):** the Claude doc "Business Agent Status and Shared Notes";
   Drive docs "Team To-Do and Notes (D, Kaysha, Nicole) v2", "Erica Bridge setup - walk me through it (v2)",
   "DRAFT - What Erica can do for you (Kaysha and Nicole)", "Nicole Bridge setup ... (v2, own accounts)", "Agent Playbooks", sheet "Weekly Truck Tracker".
