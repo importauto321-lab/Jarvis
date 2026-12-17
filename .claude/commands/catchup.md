@@ -2,7 +2,7 @@
 description: Catch up on every note before answering (main branch changes, project notes, shared doc, other sessions)
 ---
 
-Catch up first, then answer. Do all of this before replying, quickly, and do not build or change anything while doing it.
+Catch up first, then answer. (Skip this for a quick job that came through Erica Bridge: answer it right away.) Do all of this before replying, quickly, and do not build or change anything while doing it.
 
 1. `git fetch origin` and read what changed on `origin/main` since this checkout: `git log origin/main --oneline -30` and `git diff --stat HEAD origin/main`. Check out or read the new files. Other sessions work on main, so this copy is often behind.
 2. Read, from `origin/main`: `CLAUDE.md`, `ROADMAP.md`, `STATUS.txt`, `HOME.md`, `leads/SETUP.md`, and `workers/*.md` (what each AI worker may do).
